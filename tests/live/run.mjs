@@ -38,7 +38,9 @@ async function call(name, args) {
 
 // fresh project (guard: never discard a saved project's unsaved changes)
 const info = parse(await call("get_app_info", {}));
-if (info?.project?.file && info.project.dirty) {
+// Projects the tests themselves saved under build-dev/ (e.g. render/project cases) may be discarded; anything else may not.
+const testOwned = (f) => path.resolve(f).toLowerCase().startsWith(path.join(root, "build-dev").toLowerCase() + path.sep);
+if (info?.project?.file && info.project.dirty && !testOwned(info.project.file)) {
   console.error(`Refusing to run: '${info.project.file}' has unsaved changes. Save or close it first.`);
   process.exit(2);
 }
