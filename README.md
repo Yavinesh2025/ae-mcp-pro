@@ -52,19 +52,13 @@ Full reference with every argument: **[docs/TOOLS.md](docs/TOOLS.md)**.
 
 ## Install
 
-```bash
-git clone https://github.com/Yavinesh2025/ae-mcp-pro.git
-cd ae-mcp-pro
-npm install
-npm run build
-```
-
-### Add it to your MCP client
+No clone or build needed: the package is on npm as [`ae-mcp-pro`](https://www.npmjs.com/package/ae-mcp-pro) and runs
+with `npx`.
 
 **Claude Code**
 
 ```bash
-claude mcp add after-effects -- node /absolute/path/to/ae-mcp-pro/build/index.js
+claude mcp add ae-mcp-pro -- npx -y ae-mcp-pro
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`) and other clients:
@@ -72,21 +66,34 @@ claude mcp add after-effects -- node /absolute/path/to/ae-mcp-pro/build/index.js
 ```json
 {
   "mcpServers": {
-    "after-effects": {
-      "command": "node",
-      "args": ["/absolute/path/to/ae-mcp-pro/build/index.js"]
+    "ae-mcp-pro": {
+      "command": "npx",
+      "args": ["-y", "ae-mcp-pro"]
     }
   }
 }
+```
+
+Check the connection to After Effects with `npx ae-mcp-pro doctor`.
+
+### From source
+
+```bash
+git clone https://github.com/Yavinesh2025/ae-mcp-pro.git
+cd ae-mcp-pro
+npm install
+npm run build
+claude mcp add ae-mcp-pro -- node /absolute/path/to/ae-mcp-pro/build/index.js
 ```
 
 ### Optional: the bridge panel (faster)
 
 Direct mode works out of the box. For the panel, either:
 
-- run `npm run install-panel` (copies `AE-MCP-Pro-Bridge.jsx` into AE's *ScriptUI Panels* folder; on Windows this needs an
-  Administrator terminal), restart AE and open **Window › AE-MCP-Pro-Bridge.jsx**, or
-- without installing: **File › Scripts › Run Script File…** and pick `build/AE-MCP-Pro-Bridge.jsx`.
+- run `npx ae-mcp-pro install-panel` (copies `AE-MCP-Pro-Bridge.jsx` into AE's *ScriptUI Panels* folder; on Windows this
+  needs an Administrator terminal), restart AE and open **Window › AE-MCP-Pro-Bridge.jsx**, or
+- without installing: **File › Scripts › Run Script File…** and pick `build/AE-MCP-Pro-Bridge.jsx` (`doctor` and
+  `install-panel` print its full path).
 
 Keep the panel open (dock it anywhere). The server uses it automatically when its heartbeat is fresh and falls back to
 direct mode otherwise.

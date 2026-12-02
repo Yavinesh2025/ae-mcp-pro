@@ -22,11 +22,16 @@
     "lint:jsx": "node tools/check-jsx.mjs",
     "test": "vitest run",
     "test:live": "node tests/live/run.mjs",
-    "install-panel": "node build/cli.js install-panel",
-    "doctor": "node build/cli.js doctor",
+    "install-panel": "node build/index.js install-panel",
+    "doctor": "node build/index.js doctor",
     "ci": "node tools/ci.mjs",
     "ci:quick": "node tools/ci.mjs --quick",
-    "deploy": "node tools/deploy.mjs"
+    "deploy": "node tools/deploy.mjs",
+    "publish:npm": "node tools/publish-npm.mjs",
+    "prepublishOnly": "node tools/ci.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "mcp",
