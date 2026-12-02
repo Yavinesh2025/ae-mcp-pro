@@ -1,7 +1,7 @@
 {
   "name": "ae-mcp-pro",
   "version": "1.0.0",
-  "description": "MCP server that lets AI assistants drive Adobe After Effects: 150+ tools for projects, comps, layers, keyframes, expressions, effects, text, shapes, masks, 3D, markers, rendering and frame previews.",
+  "description": "MCP server that lets AI assistants drive Adobe After Effects: 200+ tools for projects, comps, layers, keyframes, expressions, effects, text, shapes, masks, 3D, markers, rendering and frame previews.",
   "type": "module",
   "main": "build/index.js",
   "bin": {

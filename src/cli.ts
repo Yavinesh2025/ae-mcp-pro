@@ -2,14 +2,18 @@ import fs from "node:fs";
 import { Bridge } from "./bridge.js";
 import { findAEInstalls, LIB_JSX, PANEL_JSX } from "./config.js";
 import { installPanel } from "./install.js";
+import { banner } from "./banner.js";
 import { allTools } from "./tools/index.js";
 
 export async function runCli(cmd: string, _rest: string[]): Promise<number> {
+  // Logo on the human-facing commands; list-tools stays plain so it can be piped.
+  if (cmd !== "list-tools") console.log(banner());
   switch (cmd) {
     case "install-panel": {
       const r = installPanel();
       for (const p of r.installed) console.log(`installed  ${p}`);
       for (const f of r.failed) console.log(`FAILED     ${f.target}\n           ${f.error}`);
+      if (r.problem) console.log(`FAILED     ${r.problem}`);
       console.log(`\n${r.next}`);
       return r.installed.length ? 0 : 1;
     }

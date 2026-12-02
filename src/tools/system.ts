@@ -88,7 +88,11 @@ export const tools: ToolDef[] = [
       "The panel makes every call ~10x faster than direct mode. Writing into Program Files may need an elevated terminal; " +
       "the result explains the fallback (File > Scripts > Run Script File).",
     input: { version: z.string().optional().describe("Only this AE version (e.g. '2026'). Default: all installed.") },
-    local: async (args) => jsonResult(installPanel(args.version ? String(args.version) : undefined)),
+    local: async (args) => {
+      const report = installPanel(args.version ? String(args.version) : undefined);
+      // Nothing installed = the call failed; flag it so clients don't read the report as success.
+      return report.installed.length ? jsonResult(report) : { ...jsonResult(report), isError: true };
+    },
   },
   {
     name: "get_app_info",

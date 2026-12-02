@@ -92,10 +92,16 @@
     win.alignChildren = ["fill", "top"];
     win.spacing = 6;
     win.margins = 8;
+    // Brand header: big "YAVINESH" in the accent color, product name underneath.
+    var brand = win.add("statictext", undefined, "YAVINESH");
+    try {
+      brand.graphics.font = ScriptUI.newFont(brand.graphics.font.name, "BOLD", 22);
+      brand.graphics.foregroundColor = brand.graphics.newPen(brand.graphics.PenType.SOLID_COLOR, [0.0, 0.78, 1.0, 1], 1);
+    } catch (eB) {}
     var head = win.add("group");
     head.orientation = "row";
     head.alignChildren = ["left", "center"];
-    var title = head.add("statictext", undefined, "AE MCP Pro  v" + AEMCP.version);
+    var title = head.add("statictext", undefined, "AE MCP Pro  v" + AEMCP.version + "  by Yavinesh");
     try { title.graphics.font = ScriptUI.newFont(title.graphics.font.name, "BOLD", title.graphics.font.size); } catch (eF) {}
     var stat = win.add("statictext", undefined, "", { truncate: "end" });
     stat.preferredSize = [260, 18];

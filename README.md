@@ -1,3 +1,11 @@
+```text
+█   █  ███  █   █ ███ █   █ █████  ████ █   █
+ █ █  █   █ █   █  █  ██  █ █     █     █   █
+  █   █████ █   █  █  █ █ █ ████   ███  █████
+  █   █   █  █ █   █  █  ██ █         █ █   █
+  █   █   █   █   ███ █   █ █████ ████  █   █
+```
+
 # AE MCP Pro — Model Context Protocol server for Adobe After Effects
 
 Let Claude (or any MCP client) drive **Adobe After Effects**: build compositions, animate layers, write expressions,
