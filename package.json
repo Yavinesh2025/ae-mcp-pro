@@ -1,0 +1,61 @@
+{
+  "name": "ae-mcp-pro",
+  "version": "1.0.0",
+  "description": "MCP server that lets AI assistants drive Adobe After Effects: 150+ tools for projects, comps, layers, keyframes, expressions, effects, text, shapes, masks, 3D, markers, rendering and frame previews.",
+  "type": "module",
+  "main": "build/index.js",
+  "bin": {
+    "ae-mcp-pro": "build/index.js"
+  },
+  "files": [
+    "build/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node tools/build-jsx.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint:jsx": "node tools/check-jsx.mjs",
+    "test": "vitest run",
+    "test:live": "node tests/live/run.mjs",
+    "install-panel": "node build/cli.js install-panel",
+    "doctor": "node build/cli.js doctor",
+    "ci": "node tools/ci.mjs",
+    "ci:quick": "node tools/ci.mjs --quick",
+    "deploy": "node tools/deploy.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "after-effects",
+    "adobe",
+    "extendscript",
+    "motion-graphics",
+    "claude",
+    "ai"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "acorn": "8.19.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yavinesh2025/ae-mcp-pro.git"
+  },
+  "homepage": "https://github.com/Yavinesh2025/ae-mcp-pro#readme",
+  "bugs": {
+    "url": "https://github.com/Yavinesh2025/ae-mcp-pro/issues"
+  },
+  "author": "Yavinesh2025"
+}

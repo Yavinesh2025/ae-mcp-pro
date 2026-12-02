@@ -1,0 +1,3 @@
+#!/bin/sh
+# quick CI on every commit (typecheck, ES3 lint, unit tests)
+node tools/ci.mjs --quick || exit 1

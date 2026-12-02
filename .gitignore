@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+.ci/
+.claude-backups/
+.playwright-mcp/
+deploy.config.json
+*.log
+.env
+.DS_Store
+tests/live/out/
+build-dev/
+CLAUDE.md
