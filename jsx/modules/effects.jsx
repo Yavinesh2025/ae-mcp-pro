@@ -393,8 +393,12 @@
         try { selectOnly(comp, saved); } catch (e) {}
     }
     function activate(comp) {
-        try { comp.openInViewer(); } catch (e) {}
-        try { if (app.activeViewer) { app.activeViewer.setActive(); } } catch (e2) {}
+        var viewer;
+        try { viewer = comp.openInViewer(); } catch (e) {}
+        try {
+            viewer = viewer || app.activeViewer;
+            if (viewer) { viewer.setActive(); }
+        } catch (e2) {}
         if (app.project.activeItem !== comp) {
             AEMCP.fail("Could not make comp '" + comp.name + "' active in the viewer (needed for menu commands/presets).");
         }
@@ -948,13 +952,18 @@
         if (need.length) {
             var id = styleCommandId(st);
             if (!id) { AEMCP.fail("Menu command for layer style '" + st.label + "' not found in this AE version/language."); }
-            for (var attempt = 0; attempt < 3 && need.length; attempt++) {
-                activate(comp);
-                selectOnly(comp, need);
-                app.executeCommand(id);
-                need = AEMCP.u.filter(need, function (x) { return !styleOn(x, st); });
+            try {
+                for (var attempt = 0; attempt < 3 && need.length; attempt++) {
+                    // AE can ignore a menu command while its window is in the background.
+                    if (attempt === 1) { app.activate(); }
+                    activate(comp);
+                    selectOnly(comp, need);
+                    app.executeCommand(id);
+                    need = AEMCP.u.filter(need, function (x) { return !styleOn(x, st); });
+                }
+            } finally {
+                restoreSelection(comp, saved);
             }
-            restoreSelection(comp, saved);
             if (need.length) {
                 AEMCP.fail("Layer style '" + st.label + "' was not added to: " + AEMCP.u.map(need, function (x) { return x.name; }).join(", ") +
                     ". The comp must be open in the viewer with the layer selected; retry, or check that the menu command exists (id " + id + ").");
