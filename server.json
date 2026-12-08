@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Yavinesh2025/ae-mcp-pro",
+  "title": "AE MCP Pro for Adobe After Effects",
+  "description": "Build compositions, animate layers, render and preview frames in Adobe After Effects with 216 tools.",
+  "repository": {
+    "url": "https://github.com/Yavinesh2025/ae-mcp-pro",
+    "source": "github",
+    "id": "1480049017"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "ae-mcp-pro",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

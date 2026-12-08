@@ -6,13 +6,15 @@
   █   █   █   █   ███ █   █ █████ ████  █   █
 ```
 
-# AE MCP Pro — Model Context Protocol server for Adobe After Effects
+# AE MCP Pro — Adobe After Effects MCP server
 
-Let Claude (or any MCP client) drive **Adobe After Effects**: build compositions, animate layers, write expressions,
-apply effects, set type, draw shapes and masks, light 3D scenes, place markers, render — and **look at the result**.
+Automate motion graphics in your local copy of **Adobe After Effects** with Claude, Codex, or another Model Context
+Protocol (MCP) client that supports stdio. Ask it to build a composition, animate text and shape layers with keyframes,
+apply effects, and return a rendered frame to your chat so you can review the result.
 
-**216 tools** across 11 groups, every one tested live in After Effects 2026, plus raw ExtendScript for
-anything else. Each change is a single, named undo step in AE (`Edit > Undo MCP: …`).
+The server exposes **216 tools** in 11 groups, including tools to run your own ExtendScript.
+
+[Install](#install) · [Example prompts](#examples-what-you-can-ask) · [Tool and argument reference](https://github.com/Yavinesh2025/ae-mcp-pro/blob/main/docs/TOOLS.md)
 
 | Group | Tools | Highlights |
 |---|---:|---|
@@ -28,70 +30,83 @@ anything else. Each change is a single, named undo step in AE (`Edit > Undo MCP:
 | 3D, markers & audio | 19 | cameras (focal-length presets, DOF), lights, materials, camera rigs/orbits, markers, audio fades, **beat detection** |
 | Workflow, selection & audits | 16 | undo/redo, menu commands, project health report, expression errors, batch rename, organize, Essential Graphics, MOGRT |
 
-Full reference with every argument: **[docs/TOOLS.md](docs/TOOLS.md)**.
-
 ## Why another After Effects MCP?
 
-- **Breadth:** 216 purpose-built tools instead of a handful plus "run a script". Common jobs (fade in a layer, add a
-  wiggle, put text on a path, parse an SVG into shapes, detect beats, orbit a camera, find expression errors) are one call.
-- **Sees its work:** `preview_frame` / `preview_frames` return rendered frames as images, so the AI can check its own output.
-- **Batching:** `batch` runs dozens of commands in one round trip *and* one undo step.
-- **Two transports, zero mandatory install:** a dockable bridge panel (fastest) **or** direct mode, which runs commands
-  through `AfterFX.exe -r` with no panel at all.
-- **Forgiving references:** comps by name/path/id, layers by index/name/id, properties by display name, matchName or
-  shortcut (`Position`, `Effects/Glow/Glow Radius`), times as seconds, `12f` or timecode, colors as hex.
-- **Safe by design:** never opens modal dialogs, refuses to discard unsaved work, marks destructive tools for the client.
+- Turn an SVG into editable shape layers, detect beats in audio, orbit a camera, or find expression errors in one tool call.
+- Review individual frames with `preview_frame` or compare several frames in a contact sheet with `preview_frames`.
+- Use `batch` to apply a sequence of edits in one round trip and undo the changes in a single step inside After Effects.
+- Address layers by name, index, or ID and properties by display name, match name, or paths such as `Effects/Glow/Glow Radius`.
+- `new_project` and `open_project` check for unsaved changes before replacing a project. The server flags destructive tools for the client.
 
 ## Requirements
 
-- Adobe After Effects 2024 or newer (developed and tested on **AE 2026 / 26.5**, Windows 11). macOS is supported by the code
-  (osascript transport) but not yet tested — reports welcome.
+- Adobe After Effects 2024 or newer. The December 2, 2026 live test run on **After Effects 26.5 (2026), Windows 11**
+  passed all **459 cases**, exercising **213 of the 216 tools**. The macOS `osascript` transport awaits live verification.
 - Node.js 18+.
-- In After Effects: **Edit › Preferences › Scripting & Expressions › “Allow Scripts to Write Files and Access Network”** must
-  be ticked (every AE automation bridge needs this to return results).
+- In After Effects, open **Preferences › Scripting & Expressions** and enable **Allow Scripts to Write Files and Access Network**.
 
 ## Install
 
-No clone or build needed: the package is on npm as [`ae-mcp-pro`](https://www.npmjs.com/package/ae-mcp-pro) and runs
-with `npx`.
+To try the prebuilt GitHub release, list the tools from any terminal with Node.js installed.
+
+```bash
+npx -y https://github.com/Yavinesh2025/ae-mcp-pro/releases/download/v1.0.0/ae-mcp-pro-1.0.0.tgz list-tools
+```
+
+The client examples below use the npm package name. If your npm registry cannot find that version, substitute the full
+GitHub download URL from the command above for `ae-mcp-pro@1.0.0`. You can also [build from source](#from-source).
 
 **Claude Code**
 
 ```bash
-claude mcp add ae-mcp-pro -- npx -y ae-mcp-pro
+claude mcp add ae-mcp-pro -- npx -y ae-mcp-pro@1.0.0
 ```
 
-**Claude Desktop** (`claude_desktop_config.json`) and other clients:
+**Codex CLI**
+
+```bash
+codex mcp add ae-mcp-pro -- npx -y ae-mcp-pro@1.0.0
+```
+
+**Claude Desktop** (`claude_desktop_config.json`)
 
 ```json
 {
   "mcpServers": {
     "ae-mcp-pro": {
       "command": "npx",
-      "args": ["-y", "ae-mcp-pro"]
+      "args": ["-y", "ae-mcp-pro@1.0.0"]
     }
   }
 }
 ```
 
-Check the connection to After Effects with `npx ae-mcp-pro doctor`.
+Start After Effects and run `npx -y ae-mcp-pro@1.0.0 doctor` to check the connection.
 
 ### From source
 
 ```bash
 git clone https://github.com/Yavinesh2025/ae-mcp-pro.git
 cd ae-mcp-pro
-npm install
+npm ci
 npm run build
-claude mcp add ae-mcp-pro -- node /absolute/path/to/ae-mcp-pro/build/index.js
+node build/index.js list-tools
+```
+
+Configure your MCP client to run `node` with the absolute path to `build/index.js` as its argument. For example,
+replace the quoted path in this Claude Code command with the one on your machine.
+
+```bash
+claude mcp add ae-mcp-pro -- node "/path/to/ae-mcp-pro/build/index.js"
 ```
 
 ### Optional: the bridge panel (faster)
 
 Direct mode works out of the box. For the panel, either:
 
-- run `npx ae-mcp-pro install-panel` (copies `AE-MCP-Pro-Bridge.jsx` into AE's *ScriptUI Panels* folder; on Windows this
-  needs an Administrator terminal), restart AE and open **Window › AE-MCP-Pro-Bridge.jsx**, or
+- run `npx -y ae-mcp-pro@1.0.0 install-panel` (or `node build/index.js install-panel` from source) to copy
+  `AE-MCP-Pro-Bridge.jsx` into AE's *ScriptUI Panels* folder. On Windows, run the installer in an Administrator terminal.
+  Restart AE and open **Window › AE-MCP-Pro-Bridge.jsx**, or
 - without installing: **File › Scripts › Run Script File…** and pick `build/AE-MCP-Pro-Bridge.jsx` (`doctor` and
   `install-panel` print its full path).
 

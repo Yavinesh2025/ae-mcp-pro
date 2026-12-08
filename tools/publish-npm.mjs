@@ -25,6 +25,10 @@ const head = sh("git rev-parse HEAD");
 sh("git fetch -q origin");
 const onOrigin = sh(`git branch -r --contains ${head}`);
 if (!onOrigin) die("HEAD is not on GitHub yet. Run `npm run deploy` first so npm and GitHub ship the same code.");
+const tag = `v${pkg.version}`;
+let taggedCommit;
+try { taggedCommit = sh(`git rev-parse --verify --quiet "refs/tags/${tag}^{commit}"`); } catch { /* A first publication may create its own tag. */ }
+if (taggedCommit && taggedCommit !== head) die(`${tag} already points to a different commit.`);
 const passFile = path.join(root, ".ci", "last-pass.json");
 const pass = fs.existsSync(passFile) ? JSON.parse(fs.readFileSync(passFile, "utf8")) : null;
 if (!pass || pass.commit !== head || pass.dirty) die("full CI has not passed for HEAD. Run `npm run ci -- --live`.");
@@ -42,7 +46,6 @@ if (answer.trim() !== "PUBLISH") die("not confirmed.");
 // inherit stdio so npm can prompt for a 2FA one-time password; prepublishOnly re-runs the static CI.
 const r = spawnSync("npm", ["publish"], { cwd: root, stdio: "inherit", shell: process.platform === "win32" });
 if (r.status !== 0) die(`npm publish exited with ${r.status}.`);
-const tag = `v${pkg.version}`;
-sh(`git tag -a ${tag} -m "npm ${pkg.name}@${pkg.version}"`);
+if (!taggedCommit) sh(`git tag -a ${tag} -m "npm ${pkg.name}@${pkg.version}"`);
 console.log(sh(`git push origin ${tag} 2>&1`));
 console.log(`\npublished ${pkg.name}@${pkg.version} (tag ${tag}). https://www.npmjs.com/package/${pkg.name}`);
