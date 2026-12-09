@@ -14,7 +14,7 @@ apply effects, and return a rendered frame to your chat so you can review the re
 
 The server exposes **216 tools** in 11 groups, including tools to run your own ExtendScript.
 
-[Install](#install) · [Example prompts](#examples-what-you-can-ask) · [Tool and argument reference](https://github.com/Yavinesh2025/ae-mcp-pro/blob/main/docs/TOOLS.md)
+[Install](#install) · [Example prompts](#examples-what-you-can-ask) · [Tool and argument reference](https://github.com/Yavinesh2025/ae-mcp-pro/blob/main/docs/TOOLS.md) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.Yavinesh2025%2Fae-mcp-pro)
 
 | Group | Tools | Highlights |
 |---|---:|---|
@@ -47,14 +47,13 @@ The server exposes **216 tools** in 11 groups, including tools to run your own E
 
 ## Install
 
-To try the prebuilt GitHub release, list the tools from any terminal with Node.js installed.
+List the tools from any terminal with Node.js installed using the [npm package](https://www.npmjs.com/package/ae-mcp-pro).
 
 ```bash
-npx -y https://github.com/Yavinesh2025/ae-mcp-pro/releases/download/v1.0.0/ae-mcp-pro-1.0.0.tgz list-tools
+npx -y ae-mcp-pro@1.0.0 list-tools
 ```
 
-The client examples below use the npm package name. If your npm registry cannot find that version, substitute the full
-GitHub download URL from the command above for `ae-mcp-pro@1.0.0`. You can also [build from source](#from-source).
+To use the GitHub release with the client commands below, substitute the [release tarball URL](https://github.com/Yavinesh2025/ae-mcp-pro/releases/download/v1.0.0/ae-mcp-pro-1.0.0.tgz) for `ae-mcp-pro@1.0.0`. You can also [build from source](#from-source).
 
 **Claude Code**
 
