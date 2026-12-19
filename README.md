@@ -125,6 +125,11 @@ Try asking your MCP client to change the animation.
 
 ## Tool reference
 
+[![AE MCP Pro on Glama](https://glama.ai/mcp/servers/Yavinesh2025/ae-mcp-pro/badges/score.svg)](https://glama.ai/mcp/servers/Yavinesh2025/ae-mcp-pro)
+
+Browse the [tool schemas on Glama](https://glama.ai/mcp/servers/Yavinesh2025/ae-mcp-pro) before installing.
+To run the tools, connect your MCP client on the computer where After Effects is installed.
+
 The [full reference](docs/TOOLS.md) lists the arguments for all **216 tools** in 11 groups.
 Run `npx -y ae-mcp-pro@1.0.0 list-tools` to print their names without opening After Effects.
 
