@@ -6,7 +6,7 @@ and review rendered frames in chat. You can adjust the timing by prompt or edit 
 
 [Install](#install) · [Example prompts](#example-prompts) · [216 tools](docs/TOOLS.md) · [npm](https://www.npmjs.com/package/ae-mcp-pro) · [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=ae-mcp-pro)
 
-[![A lime satellite circles the word ORBIT as its letters bounce in sequence](docs/media/ae-mcp-pro-demo.gif)](https://github.com/user-attachments/assets/7aac0406-bc31-4ffe-9bc3-e78d6009cb7f)
+[![A lime satellite circles the word ORBIT as its letters bounce in sequence](docs/media/ae-mcp-pro-demo.gif)](https://github.com/Yavinesh2025/ae-mcp-pro/releases/tag/v1.0.0)
 
 [Watch the 12-second demo with sound](https://github.com/user-attachments/assets/7aac0406-bc31-4ffe-9bc3-e78d6009cb7f) · [Recreate ORBIT in After Effects](#recreate-orbit)
 
