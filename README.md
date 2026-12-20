@@ -1,4 +1,6 @@
 # After Effects MCP Server — AE MCP Pro
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yavinesh2025-ae-mcp-pro-8cffb0c8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yavinesh2025-ae-mcp-pro-8cffb0c8)
+
 
 AE MCP Pro is an **Adobe After Effects MCP server** for Claude Code, Claude Desktop, Codex and other clients that
 support the Model Context Protocol (MCP) over stdio. Create motion graphics in your local After Effects project
